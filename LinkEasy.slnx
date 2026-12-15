@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="LinkEasy\LinkEasy.csproj" />
+  <Project Path="LinkEasy.Tests\LinkEasy.Tests.csproj" />
+</Solution>
