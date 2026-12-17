@@ -12,6 +12,12 @@ dotnet run --project LinkEasy\LinkEasy.csproj
 dotnet test LinkEasy.slnx
 ```
 
+## Install on Windows
+
+Download **LinkEasy-Setup-win-x64.exe** from the [latest GitHub Release](https://github.com/shkms11/LinkEasy/releases/latest) and run it. The installer installs LinkEasy for your Windows user, adds it to the Start menu, and does not require the .NET runtime to be installed separately.
+
+To remove LinkEasy, open **Settings > Apps > Installed apps**, select **LinkEasy**, and choose **Uninstall**.
+
 ## Safety and compatibility
 
 - Folder moves copy the folder (including Windows alternate data streams and folder access rules), compare its contents, move the original aside, verify it again, and create a local folder connection before removing the old copy.
