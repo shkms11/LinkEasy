@@ -253,16 +253,20 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private async Task ScanLinksAsync()
     {
+        if (IsBusy)
+            return;
+
         if (string.IsNullOrWhiteSpace(LinkScanFolder))
         {
             _dialogs.ShowMessage("Choose a folder", "Select a folder to look for existing links.");
             return;
         }
 
+        var scanFolder = LinkScanFolder;
         IsBusy = true;
         try
         {
-            var found = await Task.Run(() => _linkService.FindLinks(LinkScanFolder));
+            var found = await Task.Run(() => _linkService.FindLinks(scanFolder));
             Links.Clear();
             foreach (var link in found)
                 Links.Add(link);
@@ -301,7 +305,7 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private async Task RemoveLinkAsync()
     {
-        if (SelectedLink is not { } link)
+        if (IsBusy || SelectedLink is not { } link)
             return;
         if (!_dialogs.Confirm(
                 "Remove this link?",
@@ -309,6 +313,7 @@ public partial class MainViewModel : ObservableObject
                 $"The original folder or file at {link.TargetPath} will not be deleted. Continue?"))
             return;
 
+        IsBusy = true;
         try
         {
             await Task.Run(() => _linkService.RemoveLink(link.LinkPath));
@@ -320,6 +325,10 @@ public partial class MainViewModel : ObservableObject
         {
             _logger.LogError(ex, "Could not remove link at {Path}", link.LinkPath);
             _dialogs.ShowMessage("Could not remove link", "Windows could not verify or remove this link. Nothing else was deleted.", ex.Message);
+        }
+        finally
+        {
+            IsBusy = false;
         }
     }
 

@@ -314,7 +314,8 @@
                                         </StackPanel>
                                     </Border>
                                     <Button Content="Create connection" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right"
-                                            Margin="0,18,0,0" Command="{Binding CreateLinkCommand}" />
+                                            Margin="0,18,0,0" Command="{Binding CreateLinkCommand}"
+                                            IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}" />
                                 </StackPanel>
                             </Border>
                         </StackPanel>
@@ -334,9 +335,12 @@
                         <TextBlock Text="Choose a folder to inspect. LinkEasy never follows a link while searching."
                                    FontSize="14" Foreground="#68758B" Margin="0,7,0,18" />
                         <DockPanel Margin="0,0,0,16">
-                            <Button DockPanel.Dock="Right" Content="Scan folder" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0" Command="{Binding ScanLinksCommand}" />
-                            <Button DockPanel.Dock="Right" Content="Browse..." Style="{StaticResource SecondaryButton}" Margin="0,0,9,0" Command="{Binding BrowseScanFolderCommand}" />
-                            <TextBox Text="{Binding LinkScanFolder, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBox}" />
+                            <Button DockPanel.Dock="Right" Content="Scan folder" Style="{StaticResource PrimaryButton}" Margin="10,0,0,0" Command="{Binding ScanLinksCommand}"
+                                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}" />
+                            <Button DockPanel.Dock="Right" Content="Browse..." Style="{StaticResource SecondaryButton}" Margin="0,0,9,0" Command="{Binding BrowseScanFolderCommand}"
+                                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}" />
+                            <TextBox Text="{Binding LinkScanFolder, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FieldBox}"
+                                     IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}" />
                         </DockPanel>
                     </StackPanel>
                     <Grid Grid.Row="1">
@@ -368,7 +372,8 @@
                                 <TextBlock Text="{Binding SelectedLink.TypeLabel}" Margin="0,3,0,18" />
                                 <Button Content="Open original location" Style="{StaticResource SecondaryButton}" Command="{Binding OpenLinkTargetCommand}" Margin="0,0,0,8" />
                                 <Button Content="Open link location" Style="{StaticResource SecondaryButton}" Command="{Binding OpenLinkLocationCommand}" Margin="0,0,0,8" />
-                                <Button Content="Remove link only" Style="{StaticResource PrimaryButton}" Background="#D94E5D" Command="{Binding RemoveLinkCommand}" />
+                                <Button Content="Remove link only" Style="{StaticResource PrimaryButton}" Background="#D94E5D" Command="{Binding RemoveLinkCommand}"
+                                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}" />
                             </StackPanel>
                         </Border>
                     </Grid>
