@@ -199,8 +199,9 @@ public sealed class LinkServiceTests : IDisposable
         Assert.Equal("original data", File.ReadAllText(Path.Combine(source, "data.txt")));
         Assert.True(Directory.Exists(Path.Combine(destination, "rollback-source")));
         Assert.Contains("verified copy remains", result.Details, StringComparison.OrdinalIgnoreCase);
-        Assert.Empty(Directory.EnumerateDirectories(_root)
-            .Where(path => Path.GetFileName(path).StartsWith(".LinkEasy-backup-", StringComparison.Ordinal)));
+        Assert.DoesNotContain(
+            Directory.EnumerateDirectories(_root),
+            path => Path.GetFileName(path).StartsWith(".LinkEasy-backup-", StringComparison.Ordinal));
     }
 
     [Fact]

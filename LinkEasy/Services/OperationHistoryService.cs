@@ -6,6 +6,7 @@ namespace LinkEasy.Services;
 
 public sealed class OperationHistoryService(ILogger<OperationHistoryService> logger)
 {
+    private readonly SemaphoreSlim _saveLock = new(1, 1);
     private readonly string _historyPath = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "LinkEasy",
@@ -29,21 +30,29 @@ public sealed class OperationHistoryService(ILogger<OperationHistoryService> log
 
     public async Task SaveAsync(OperationRecord record, CancellationToken cancellationToken = default)
     {
-        var records = (await LoadAsync(cancellationToken)).Prepend(record).Take(50).ToList();
-        var directory = Path.GetDirectoryName(_historyPath)!;
-        Directory.CreateDirectory(directory);
-        var temporaryPath = _historyPath + ".tmp";
+        await _saveLock.WaitAsync(cancellationToken);
         try
         {
-            await using (var stream = new FileStream(temporaryPath, FileMode.Create, FileAccess.Write, FileShare.None, 4096, true))
-                await JsonSerializer.SerializeAsync(stream, records, cancellationToken: cancellationToken);
-            File.Move(temporaryPath, _historyPath, overwrite: true);
+            var records = (await LoadAsync(cancellationToken)).Prepend(record).Take(50).ToList();
+            var directory = Path.GetDirectoryName(_historyPath)!;
+            Directory.CreateDirectory(directory);
+            var temporaryPath = Path.Combine(directory, $".operations-{Guid.NewGuid():N}.tmp");
+            try
+            {
+                await using (var stream = new FileStream(temporaryPath, FileMode.Create, FileAccess.Write, FileShare.None, 4096, true))
+                    await JsonSerializer.SerializeAsync(stream, records, cancellationToken: cancellationToken);
+                File.Move(temporaryPath, _historyPath, overwrite: true);
+            }
+            catch
+            {
+                if (File.Exists(temporaryPath))
+                    File.Delete(temporaryPath);
+                throw;
+            }
         }
-        catch
+        finally
         {
-            if (File.Exists(temporaryPath))
-                File.Delete(temporaryPath);
-            throw;
+            _saveLock.Release();
         }
     }
 }

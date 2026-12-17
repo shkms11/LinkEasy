@@ -5,6 +5,7 @@ using Microsoft.Extensions.Logging;
 using Application = System.Windows.Application;
 using StartupEventArgs = System.Windows.StartupEventArgs;
 using ExitEventArgs = System.Windows.ExitEventArgs;
+using WpfMessageBox = System.Windows.MessageBox;
 
 namespace LinkEasy;
 
@@ -15,6 +16,17 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        DispatcherUnhandledException += (_, eventArgs) =>
+        {
+            var logger = _services?.GetService<ILogger<App>>();
+            logger?.LogCritical(eventArgs.Exception, "An unexpected application error occurred");
+            eventArgs.Handled = true;
+            WpfMessageBox.Show(
+                "LinkEasy encountered an unexpected error. No safe operation is being discarded intentionally.",
+                "Unexpected error",
+                System.Windows.MessageBoxButton.OK,
+                System.Windows.MessageBoxImage.Error);
+        };
 
         var registrations = new ServiceCollection();
         registrations.AddLogging(logging => logging.AddDebug().SetMinimumLevel(LogLevel.Information));

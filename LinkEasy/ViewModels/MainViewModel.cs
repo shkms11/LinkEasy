@@ -320,11 +320,21 @@ public partial class MainViewModel : ObservableObject
             Links.Remove(link);
             SelectedLink = null;
             StatusMessage = "The link was removed. Its target was not changed.";
+            await RecordAsync(
+                "Remove link",
+                link.TargetPath,
+                link.LinkPath,
+                OperationResult.Success("The link was removed. Its target was not changed."));
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Could not remove link at {Path}", link.LinkPath);
-            _dialogs.ShowMessage("Could not remove link", "Windows could not verify or remove this link. Nothing else was deleted.", ex.Message);
+            var result = OperationResult.Failure(
+                "Windows could not verify or remove this link. Nothing else was deleted.",
+                ex.Message);
+            StatusMessage = result.Message;
+            _dialogs.ShowMessage("Could not remove link", result.Message, result.Details);
+            await RecordAsync("Remove link", link.TargetPath, link.LinkPath, result);
         }
         finally
         {
