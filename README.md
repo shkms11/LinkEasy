@@ -7,6 +7,7 @@ LinkEasy is a Windows desktop app for moving folders without changing their fami
 Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), then run these commands from the repository root:
 
 ```powershell
+dotnet restore LinkEasy.slnx
 dotnet build LinkEasy.slnx
 dotnet run --project LinkEasy\LinkEasy.csproj
 dotnet test LinkEasy.slnx
