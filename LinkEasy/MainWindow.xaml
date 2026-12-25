@@ -69,6 +69,24 @@
             <Setter Property="BorderBrush" Value="#DCE2ED" />
             <Setter Property="BorderThickness" Value="1" />
         </Style>
+        <Style x:Key="SelectedLinkActionButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding SelectedLink}" Value="{x:Null}">
+                    <Setter Property="IsEnabled" Value="False" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="SelectedLinkDangerActionButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="#D94E5D" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding SelectedLink}" Value="{x:Null}">
+                    <Setter Property="IsEnabled" Value="False" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                    <Setter Property="IsEnabled" Value="False" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
         <Style x:Key="FieldBox" TargetType="TextBox">
             <Setter Property="Padding" Value="12,10" />
             <Setter Property="FontSize" Value="13" />
@@ -370,10 +388,9 @@
                                 <TextBlock Text="{Binding SelectedLink.Status}" Margin="0,3,0,18" />
                                 <TextBlock Text="Connection type" Foreground="#7C879A" FontSize="11" />
                                 <TextBlock Text="{Binding SelectedLink.TypeLabel}" Margin="0,3,0,18" />
-                                <Button Content="Open original location" Style="{StaticResource SecondaryButton}" Command="{Binding OpenLinkTargetCommand}" Margin="0,0,0,8" />
-                                <Button Content="Open link location" Style="{StaticResource SecondaryButton}" Command="{Binding OpenLinkLocationCommand}" Margin="0,0,0,8" />
-                                <Button Content="Remove link only" Style="{StaticResource PrimaryButton}" Background="#D94E5D" Command="{Binding RemoveLinkCommand}"
-                                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}" />
+                                <Button Content="Open original location" Style="{StaticResource SelectedLinkActionButton}" Command="{Binding OpenLinkTargetCommand}" Margin="0,0,0,8" />
+                                <Button Content="Open link location" Style="{StaticResource SelectedLinkActionButton}" Command="{Binding OpenLinkLocationCommand}" Margin="0,0,0,8" />
+                                <Button Content="Remove link only" Style="{StaticResource SelectedLinkDangerActionButton}" Command="{Binding RemoveLinkCommand}" />
                             </StackPanel>
                         </Border>
                     </Grid>
