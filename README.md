@@ -2,7 +2,7 @@
 
 LinkEasy is a Windows desktop app for moving folders without changing their familiar paths, and for creating and managing folder and file links.
 
-## Run
+## Build and run
 
 Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0), then run these commands from the repository root:
 
