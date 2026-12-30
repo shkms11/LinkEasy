@@ -5,7 +5,7 @@ LinkEasy is a Windows desktop app for moving folders without changing their fami
 ## Requirements
 
 - Windows 10 or later
-- Administrator privileges are not required for normal use
+- Administrator privileges are not required for normal use; symbolic links may require Developer Mode or additional permission
 
 ## Build and run
 
