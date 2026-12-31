@@ -33,3 +33,7 @@ To remove LinkEasy, open **Windows Settings > Apps > Installed apps**, select **
 - Folder connections use Windows junctions by default. Folder and file symbolic links are optional; Windows may require Developer Mode or additional permission.
 - Link management scans only the folder selected by the user and does not recurse through links.
 - Recent activity is stored locally in the current user's LinkEasy application-data folder; file contents are never stored.
+
+## Feedback
+
+- [Report a bug or request a feature](https://github.com/shkms11/LinkEasy/issues/new)
