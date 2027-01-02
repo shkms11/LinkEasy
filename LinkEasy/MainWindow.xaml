@@ -127,7 +127,7 @@
                         </Border>
                         <StackPanel Margin="12,1,0,0" VerticalAlignment="Center">
                             <TextBlock Text="LinkEasy" Foreground="White" FontWeight="Bold" FontSize="20" />
-                            <TextBlock Text="Your files, in the right place" Foreground="#A7B3C8" FontSize="10" />
+                            <TextBlock Text="Move folders. Keep familiar paths." Foreground="#A7B3C8" FontSize="10" />
                         </StackPanel>
                     </StackPanel>
                     <TextBlock Text="WORKSPACE" Foreground="#8290A9" FontSize="10" FontWeight="Bold" Margin="10,0,0,10" />
